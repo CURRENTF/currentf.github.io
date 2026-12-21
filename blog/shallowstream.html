@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ShallowStream Answers &quot;Where Is the Red and White Checkered Rug?&quot; | Jitai Hao</title>
+<meta content="AI Generated Placeholder Blog — ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked." name="description"/>
+<link href="https://currentf.github.io/blog/shallowstream.html" rel="canonical"/>
+<meta content="ShallowStream Answers &quot;Where Is the Red and White Checkered Rug?&quot;" property="og:title"/>
+<meta content="AI Generated Placeholder Blog — ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="https://currentf.github.io/blog/shallowstream.html" property="og:url"/>
+<meta content="https://currentf.github.io/assets/blog/shallowstream.webp" property="og:image"/>
+<meta content="AI Generated Placeholder Blog" property="article:tag"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpath d='M16 16h32v32H16z' fill='%23eaf1ff'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='%232563eb'%3EJH%3C/text%3E%3C/svg%3E" rel="icon"/>
+<link href="../assets/site.css?v=20261104-editorial-2" rel="stylesheet"/>
+<link href="../assets/blog.css?v=20261221" rel="stylesheet"/>
+<script defer="" src="../assets/paper-pages.js?v=20261015-bilingual"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ShallowStream Answers \"Where Is the Red and White Checkered Rug?\"", "url": "https://currentf.github.io/blog/shallowstream.html", "inLanguage": ["en", "zh-CN"], "datePublished": "2026-12-21", "keywords": ["AI Generated Placeholder Blog", "ShallowStream", "ICLR 2027"], "description": "AI Generated Placeholder Blog — ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked.", "image": "https://currentf.github.io/assets/blog/shallowstream.webp", "isBasedOn": "https://arxiv.org/abs/2609.02780v2"}</script>
+</head>
+<body class="blog-page" data-description-en="AI Generated Placeholder Blog — ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked." data-description-zh="AI Generated Placeholder Blog — 视频流仅过前几层建轻量索引，提问时按跨层投票取回互补片段并重做完整 prefill，兼顾精度与开销。" data-title-en="ShallowStream Answers &quot;Where Is the Red and White Checkered Rug?&quot;" data-title-zh="ShallowStream 如何回答“红白格地毯在哪里”">
+<a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳至正文</span></a>
+<div class="site-shell"><header class="site-header">
+<a aria-label="Jitai Hao homepage" class="brand" href="../index.html">
+<span class="brand-mark">JH</span>
+<span class="brand-text">
+<strong lang="en">Jitai Hao</strong>
+<strong lang="zh-CN">郝继泰</strong>
+</span>
+</a>
+<nav aria-label="Primary navigation" class="header-links">
+<a class="nav-link" href="../index.html"> <span lang="en">Home</span><span lang="zh-CN">主页</span></a>
+<a aria-current="page" class="nav-link" href="./"> <span lang="en">Blog</span><span lang="zh-CN">博客</span></a>
+<a class="nav-link" href="../index.html#publications"> <span lang="en">Publications</span><span lang="zh-CN">成果</span></a>
+<a class="nav-link" href="../index.html#projects"> <span lang="en">Projects</span><span lang="zh-CN">项目</span></a>
+<a class="nav-link" href="mailto:jitaihao@outlook.com"> Email</a>
+<button class="lang-switcher" onclick="toggleLanguage()" type="button">
+<span lang="zh-CN">English</span>
+<span lang="en">中文</span>
+</button>
+</nav>
+
+</header>
+<main class="article-layout" id="main">
+<a class="back-link" href="./"><span lang="zh-CN">← 全部文章</span><span lang="en">← All posts</span></a>
+<article lang="zh-CN">
+<header class="article-header">
+<h1>ShallowStream 如何回答“红白格地毯在哪里”</h1>
+<div class="article-meta"><span class="ai-label">AI Generated Placeholder Blog</span><time datetime="2026-12-21">2026-12-21</time><a href="../index.html#shallowstream">ICLR 2027</a><a href="https://arxiv.org/abs/2609.02780v2">论文</a><a href="https://github.com/CURRENTF/ShallowStream">代码</a></div>
+</header>
+<details class="article-toc"><summary>文章目录</summary>
+<ol>
+<li><a href="#section-1-zh-CN">平时只跑前 5 层，提问再走全深度</a></li>
+<li><a href="#section-2-zh-CN">如何挑出 8 个视角，为何多看几帧未必更好</a></li>
+<li><a href="#section-3-zh-CN">每帧处理和单次问答分别要多久？</a></li>
+</ol>
+</details>
+<div class="post-body">
+<p>“红白格地毯在哪里？”在 OVO-Bench EPM 的一段视频里，镜头早就扫过餐桌下的地毯，很久后用户才发问。流式视频的难处在于，平时大多没人提问，画面却每秒都在进来。每帧都跑全模型会白耗算力，直接丢弃旧画面又会丢掉答案。</p>
+
+<h2 id="section-1-zh-CN">平时只跑前 5 层，提问再走全深度</h2>
+<p>ShallowStream 把视频流处理和提问后作答分开。以 28 层的 Qwen3-VL-8B 为例，视频按 1 FPS 采样，每 2 帧为一单元。画面进来时只跑前 5 层，即编号 0 到 4，这一深度（P=5）是在 LVBench 上预先选定的。</p>
+<p>过完这 5 层后，主机内存会存两份状态。浅层 KV 当作索引，供提问时匹配历史片段。输入视觉表示则保留每单元进入语言模型前的原始视觉输入，留给后面生成答案。</p>
+<p>问题到来时，纯文本 query-logit 门控先判断是否查历史，不需要就只看最近 2 个单元。触发检索后，系统把选中单元的输入视觉表示搬回显存，连同近期画面和问题重跑全部 28 层 prefill，因为浅层 KV 只负责检索，没法直接生成文字。</p>
+<figure>
+<a aria-label="查看原图" href="../assets/blog/shallowstream.webp"><img alt="图 3 标出两阶段分工，平时只用浅层建索引，提问后再筛出证据连同近期画面做完整回答。" width="1896" height="1000" loading="lazy" decoding="async" src="../assets/blog/shallowstream.webp"/></a>
+<figcaption>图 3 标出两阶段分工，平时只用浅层建索引，提问后再筛出证据连同近期画面做完整回答。 <a href="https://arxiv.org/pdf/2609.02780v2#page=5">原文</a></figcaption>
+</figure>
+
+<h2 id="section-2-zh-CN">如何挑出 8 个视角，为何多看几帧未必更好</h2>
+<p>查地毯位置时，Qwen3-VL-8B 用问题末 token 在编号 0 到 4 的每层给历史视觉 token 打分，每层取前 64 个 token 为所属单元投票。系统保留票数最高的 32 个历史单元，再用最大最小距离法挑出 8 个不同视角，各补 1 个前序单元并加上最近 6 个单元。</p>
+<p>历史名额只有 8 个，多塞几帧相似画面会挤掉关键线索。图 7 的 OVO-Bench EPM 案例里，池化浅层 Q-K 反复选出相似厨房画面并误答 B。即使给池化打分叠加多样性，候选仍受限于池化信号，答案还是 B。</p>
+<p>改用跨层投票后，模型能锁定餐桌下的地毯细节，配合多样性把 8 个名额分给互补视角并答对 E。</p>
+<p>在图 6 针对 OVO-Bench 门控触发检索子集的消融中，固定投票与前序扩展不变，多样性将准确率从 59.77% 提至 61.21%，多看重复帧不如视角互补。</p>
+<figure>
+<a aria-label="查看原图" href="../assets/blog/shallowstream-retrieval.webp"><img alt="图 7 对比三种检索选出的 8 个单元，红框标出餐桌下的地毯，只有第三行给出正确答案 E。" width="1880" height="384" loading="lazy" decoding="async" src="../assets/blog/shallowstream-retrieval.webp"/></a>
+<figcaption>图 7 对比三种检索选出的 8 个单元，红框标出餐桌下的地毯，只有第三行给出正确答案 E。 <a href="https://arxiv.org/pdf/2609.02780v2#page=10">原文</a></figcaption>
+</figure>
+
+<h2 id="section-3-zh-CN">每帧处理和单次问答分别要多久？</h2>
+<p>表 5 在单张 NVIDIA RTX 5090 上用 Qwen3-VL-8B 测五段 1 FPS 的 OVO-Bench Backward 长视频，不含帧解码，固定生成 16 个可见 token，使用校准门控与投票检索。</p>
+<p>按帧看，流式 prefill 在 P=5 时为 10.72 ms/frame，到 P=19 涨至 15.53 ms/frame，且加深到 P=19 并未提高 OVO-Bench Backward 的平均得分。</p>
+<p>按提问看，在 LC-off 完整历史设置下，一次完整查询平均耗时 1.759 秒，计入主机到显存传输、上下文组装与生成。</p>
+</div>
+<footer class="article-footer"><a href="./">← 全部文章</a></footer>
+</article>
+<article lang="en">
+<header class="article-header">
+<h1>ShallowStream Answers &quot;Where Is the Red and White Checkered Rug?&quot;</h1>
+<div class="article-meta"><span class="ai-label">AI Generated Placeholder Blog</span><time datetime="2026-12-21">2026-12-21</time><a href="../index.html#shallowstream">ICLR 2027</a><a href="https://arxiv.org/abs/2609.02780v2">Paper</a><a href="https://github.com/CURRENTF/ShallowStream">Code</a></div>
+</header>
+<details class="article-toc"><summary>Contents</summary>
+<ol>
+<li><a href="#section-1-en">Five Shallow Layers While Streaming, Full Depth When Asked</a></li>
+<li><a href="#section-2-en">Picking Eight Distinct Views and Why Extra Frames Can Hurt</a></li>
+<li><a href="#section-3-en">How Long Does Each Frame Take, and How Long Does an Answer Take?</a></li>
+</ol>
+</details>
+<div class="post-body">
+<p>&quot;Where is the red and white checkered rug?&quot; In an OVO-Bench EPM video, the camera sweeps past that rug under a dining table long before anyone asks. Streaming video is tricky because nobody is asking questions most of the time, yet new frames arrive every second. Running every frame through the full model wastes compute on scenes nobody queries, while dropping old frames loses the answer.</p>
+
+<h2 id="section-1-en">Five Shallow Layers While Streaming, Full Depth When Asked</h2>
+<p>ShallowStream separates watching the stream from answering a question. On the 28-layer Qwen3-VL-8B, frames arrive at 1 FPS and every 2 frames form one video unit. Incoming units pass through only the first 5 layers, numbered 0 through 4, using a P=5 boundary chosen beforehand on LVBench.</p>
+<p>After those 5 layers, host memory stores two items per unit. The shallow KVs act as a lightweight index so a later question can match and locate relevant history. The input-level visual representations keep each unit&#x27;s visual features before entering the language model, ready for full generation if selected.</p>
+<p>When a question arrives, a text-only query-logit gate checks whether history is needed. If it isn’t, the model answers from the latest 2 units alone. When retrieval triggers, ShallowStream moves the selected input-level visual representations to GPU memory and re-prefills all 28 layers with recent context and the question, because shallow KVs only support retrieval and cannot generate text directly.</p>
+<figure>
+<a aria-label="View full-size figure" href="../assets/blog/shallowstream.webp"><img alt="Figure 3 separates shallow indexing during the stream from evidence selection and full answering after a query arrives." width="1896" height="1000" loading="lazy" decoding="async" src="../assets/blog/shallowstream.webp"/></a>
+<figcaption>Figure 3 separates shallow indexing during the stream from evidence selection and full answering after a query arrives. <a href="https://arxiv.org/pdf/2609.02780v2#page=5">Source</a></figcaption>
+</figure>
+
+<h2 id="section-2-en">Picking Eight Distinct Views and Why Extra Frames Can Hurt</h2>
+<p>To locate the rug, Qwen3-VL-8B scores historical visual tokens with the last prompt token at each of layers 0 through 4, letting the top 64 tokens per layer vote for their parent units. It keeps the top 32 vote-ranked units, applies max-min diversity to choose 8 distinct views, adds 1 preceding neighbor per view, and pairs them with 6 recent units.</p>
+<p>With only 8 historical slots, packing in extra similar frames pushes out the real clue. In Figure 7 on OVO-Bench EPM, pooled shallow Q-K keeps picking similar kitchen frames and answers B. Adding diversity on top of those pooled scores remains tied to the pooled signal and still answers B.</p>
+<p>Cross-layer token voting instead latches onto the rug beneath the dining table, and diversity spreads the 8 slots across complementary views to answer E.</p>
+<p>In Figure 6, on the OVO-Bench subset where the gate triggers retrieval with voting and preceding-unit expansion held fixed, diversity raises accuracy from 59.77% to 61.21%, showing complementary views beat repeated frames.</p>
+<figure>
+<a aria-label="View full-size figure" href="../assets/blog/shallowstream-retrieval.webp"><img alt="Figure 7 compares three retrieval rows, with red boxes marking the rug beneath the dining table and only row three correct." width="1880" height="384" loading="lazy" decoding="async" src="../assets/blog/shallowstream-retrieval.webp"/></a>
+<figcaption>Figure 7 compares three retrieval rows, with red boxes marking the rug beneath the dining table and only row three correct. <a href="https://arxiv.org/pdf/2609.02780v2#page=10">Source</a></figcaption>
+</figure>
+
+<h2 id="section-3-en">How Long Does Each Frame Take, and How Long Does an Answer Take?</h2>
+<p>Table 5 measures Qwen3-VL-8B on a single NVIDIA RTX 5090 over five long OVO-Bench Backward videos at 1 FPS, excluding frame decoding, fixing generation to 16 visible tokens, and using the calibrated gate and token-vote retriever.</p>
+<p>Stream prefill takes 10.72 ms/frame at P=5 and rises to 15.53 ms/frame at P=19, while deeper prefill through P=19 adds no Backward accuracy gain.</p>
+<p>Under the matched full-history LC-off setting, a full query takes an average of 1.759 seconds, covering host-to-device transfer, context assembly, and generation.</p>
+</div>
+<footer class="article-footer"><a href="./">← Back to all posts</a></footer>
+</article>
+</main></div></body></html>

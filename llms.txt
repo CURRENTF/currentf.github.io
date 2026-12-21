@@ -5,10 +5,11 @@ Academic homepage for Jitai Hao, covering efficient AI, long-context LLM inferen
 ## Core Pages
 
 - [Homepage](https://currentf.github.io/): profile, publications, projects, and research directions.
-- [Blog](https://currentf.github.io/blog/): Bilingual English and Chinese research articles based on the author’s Zhihu and Xiaohongshu posts, one current introduction per project.
+- [Blog](https://currentf.github.io/blog/): Bilingual English and Chinese research articles including posts from Zhihu and Xiaohongshu and explicitly labeled AI-generated articles.
 
 ## Research Blog
 
+- [ShallowStream 如何回答“红白格地毯在哪里”](https://currentf.github.io/blog/shallowstream.html): AI Generated Placeholder Blog — 视频流仅过前几层建轻量索引，提问时按跨层投票取回互补片段并重做完整 prefill，兼顾精度与开销。
 - [SparseEngine：面向稀疏注意力的推理引擎](https://currentf.github.io/blog/sparseengine.html): 从 KV 管理到 Chain Cache，让稀疏方法真正参与推理引擎的执行与跨轮缓存复用。
 - [OmniKV：动态上下文选择与层间注意力复用](https://currentf.github.io/blog/omnikv.html): 保留完整 KV，动态选择注意力上下文；以及这一思路在 IndexCache 中的延伸。
 - [Uni-X：用“两端分离，中间共享”缓解模态冲突](https://currentf.github.io/blog/uni-x.html): 从文本与视觉的梯度冲突出发，探索统一理解、生成和编辑的自回归架构。
