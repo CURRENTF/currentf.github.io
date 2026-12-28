@@ -5,21 +5,20 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>ShallowStream Answers &quot;Where Is the Red and White Checkered Rug?&quot; | Jitai Hao</title>
-<meta content="AI Generated Placeholder Blog — ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked." name="description"/>
+<meta content="ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked." name="description"/>
 <link href="https://currentf.github.io/blog/shallowstream.html" rel="canonical"/>
 <meta content="ShallowStream Answers &quot;Where Is the Red and White Checkered Rug?&quot;" property="og:title"/>
-<meta content="AI Generated Placeholder Blog — ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked." property="og:description"/>
+<meta content="ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked." property="og:description"/>
 <meta content="article" property="og:type"/>
 <meta content="https://currentf.github.io/blog/shallowstream.html" property="og:url"/>
 <meta content="https://currentf.github.io/assets/blog/shallowstream.webp" property="og:image"/>
-<meta content="AI Generated Placeholder Blog" property="article:tag"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpath d='M16 16h32v32H16z' fill='%23eaf1ff'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial,sans-serif' font-size='20' font-weight='700' fill='%232563eb'%3EJH%3C/text%3E%3C/svg%3E" rel="icon"/>
 <link href="../assets/site.css?v=20261104-editorial-2" rel="stylesheet"/>
 <link href="../assets/blog.css?v=20261221" rel="stylesheet"/>
 <script defer="" src="../assets/paper-pages.js?v=20261015-bilingual"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ShallowStream Answers \"Where Is the Red and White Checkered Rug?\"", "url": "https://currentf.github.io/blog/shallowstream.html", "inLanguage": ["en", "zh-CN"], "datePublished": "2026-12-21", "keywords": ["AI Generated Placeholder Blog", "ShallowStream", "ICLR 2027"], "description": "AI Generated Placeholder Blog — ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked.", "image": "https://currentf.github.io/assets/blog/shallowstream.webp", "isBasedOn": "https://arxiv.org/abs/2609.02780v2"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ShallowStream Answers \"Where Is the Red and White Checkered Rug?\"", "url": "https://currentf.github.io/blog/shallowstream.html", "inLanguage": ["en", "zh-CN"], "datePublished": "2026-12-21", "keywords": ["ShallowStream", "ICLR 2027"], "description": "ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked.", "image": "https://currentf.github.io/assets/blog/shallowstream.webp", "isBasedOn": "https://arxiv.org/abs/2609.02780v2"}</script>
 </head>
-<body class="blog-page" data-description-en="AI Generated Placeholder Blog — ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked." data-description-zh="AI Generated Placeholder Blog — 视频流仅过前几层建轻量索引，提问时按跨层投票取回互补片段并重做完整 prefill，兼顾精度与开销。" data-title-en="ShallowStream Answers &quot;Where Is the Red and White Checkered Rug?&quot;" data-title-zh="ShallowStream 如何回答“红白格地毯在哪里”">
+<body class="blog-page" data-description-en="ShallowStream runs incoming video through 5 shallow layers, then selects 8 distinct views for full 28-layer answering when asked." data-description-zh="视频流仅过前几层建轻量索引，提问时按跨层投票取回互补片段并重做完整 prefill，兼顾精度与开销。" data-title-en="ShallowStream Answers &quot;Where Is the Red and White Checkered Rug?&quot;" data-title-zh="ShallowStream 如何回答“红白格地毯在哪里”">
 <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳至正文</span></a>
 <div class="site-shell"><header class="site-header">
 <a aria-label="Jitai Hao homepage" class="brand" href="../index.html">
@@ -47,7 +46,7 @@
 <article lang="zh-CN">
 <header class="article-header">
 <h1>ShallowStream 如何回答“红白格地毯在哪里”</h1>
-<div class="article-meta"><span class="ai-label">AI Generated Placeholder Blog</span><time datetime="2026-12-21">2026-12-21</time><a href="../index.html#shallowstream">ICLR 2027</a><a href="https://arxiv.org/abs/2609.02780v2">论文</a><a href="https://github.com/CURRENTF/ShallowStream">代码</a></div>
+<div class="article-meta"><time datetime="2026-12-21">2026-12-21</time><a href="../index.html#shallowstream">ICLR 2027</a><a href="https://arxiv.org/abs/2609.02780v2">论文</a><a href="https://github.com/CURRENTF/ShallowStream">代码</a></div>
 </header>
 <details class="article-toc"><summary>文章目录</summary>
 <ol>
@@ -83,12 +82,14 @@
 <p>按帧看，流式 prefill 在 P=5 时为 10.72 ms/frame，到 P=19 涨至 15.53 ms/frame，且加深到 P=19 并未提高 OVO-Bench Backward 的平均得分。</p>
 <p>按提问看，在 LC-off 完整历史设置下，一次完整查询平均耗时 1.759 秒，计入主机到显存传输、上下文组装与生成。</p>
 </div>
-<footer class="article-footer"><a href="./">← 全部文章</a></footer>
+<footer class="article-footer">
+<p lang="en-US">This article was drafted with AI assistance and reviewed by the authors of the paper.</p>
+<a href="./">← 全部文章</a></footer>
 </article>
 <article lang="en">
 <header class="article-header">
 <h1>ShallowStream Answers &quot;Where Is the Red and White Checkered Rug?&quot;</h1>
-<div class="article-meta"><span class="ai-label">AI Generated Placeholder Blog</span><time datetime="2026-12-21">2026-12-21</time><a href="../index.html#shallowstream">ICLR 2027</a><a href="https://arxiv.org/abs/2609.02780v2">Paper</a><a href="https://github.com/CURRENTF/ShallowStream">Code</a></div>
+<div class="article-meta"><time datetime="2026-12-21">2026-12-21</time><a href="../index.html#shallowstream">ICLR 2027</a><a href="https://arxiv.org/abs/2609.02780v2">Paper</a><a href="https://github.com/CURRENTF/ShallowStream">Code</a></div>
 </header>
 <details class="article-toc"><summary>Contents</summary>
 <ol>
@@ -124,6 +125,8 @@
 <p>Stream prefill takes 10.72 ms/frame at P=5 and rises to 15.53 ms/frame at P=19, while deeper prefill through P=19 adds no Backward accuracy gain.</p>
 <p>Under the matched full-history LC-off setting, a full query takes an average of 1.759 seconds, covering host-to-device transfer, context assembly, and generation.</p>
 </div>
-<footer class="article-footer"><a href="./">← Back to all posts</a></footer>
+<footer class="article-footer">
+<p lang="en-US">This article was drafted with AI assistance and reviewed by the authors of the paper.</p>
+<a href="./">← Back to all posts</a></footer>
 </article>
 </main></div></body></html>

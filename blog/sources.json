@@ -5,8 +5,7 @@
     {
       "project": "ShallowStream",
       "page": "shallowstream.html",
-      "updated": "2026-12-21",
-      "tag": "AI Generated Placeholder Blog",
+      "updated": "2026-12-28",
       "sources": [
         {
           "platform": "arXiv",
@@ -14,7 +13,7 @@
           "title": "ShallowStream: Index Shallow then Answer Deep for Streaming Video Understanding"
         }
       ],
-      "selection": "Bilingual article generated with agy CLI (Gemini 4 Neon High). Figures 3 and 7 reproduced from the paper."
+      "selection": "Bilingual article drafted with agy CLI (Gemini 4 Neon High) and reviewed by the paper authors. Figures 3 and 7 reproduced from the paper."
     },
     {
       "project": "SparseEngine",
