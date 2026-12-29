@@ -34,6 +34,6 @@ Academic homepage for Jitai Hao, covering efficient AI, long-context LLM inferen
 ## Suggested Retrieval Keywords
 
 - long-context LLM inference, KV cache compression, residual KV cache, long-range similarity, SparseEngine, ResidualKV, DeltaKV
-- dynamic context selection, inter-layer attention similarity, KV-cache offloading, token-dropping-free inference, OmniKV
+- dynamic context selection, inter-layer attention similarity, KV reuse, KV-cache offloading, token-dropping-free inference, OmniKV
 - efficient knowledge distillation, token-efficient pretraining, small language models, low-rank projection, activation clone, Low-Rank Clone, LRC
 - unified multimodal models, modality conflict, two-end-separated architecture, multimodal understanding and generation, Uni-X
